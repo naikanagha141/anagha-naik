@@ -131,6 +131,26 @@ Statistical summaries of numerical parameters.
 
 Station-wise data quality comparison.
 
+### Milestone 05 – Timestamp Integrity Analysis
+
+Implemented `data_exploration/timestamp_analysis.py` to investigate timestamp quality across all eight weather stations.
+
+**Checks performed:**
+- Invalid timestamp detection
+- Duplicate timestamp and duplicate row detection
+- Chronological ordering and backward transition detection
+- Recording interval consistency (expected interval: 10 minutes)
+- Missing expected observations
+- Largest recording gaps
+
+**Key findings:**
+
+- **S01–S05 and S07:** No timestamp integrity issues detected.
+- **S06:** 36 repeated timestamp occurrences, one backward transition, and 36 missing expected timestamps. Some repeated timestamps contain different weather measurements.
+- **S08:** 144 duplicate rows, 144 repeated timestamp occurrences, 214 missing expected timestamps, one irregular interval, and one backward transition. The largest recording gap was 1 day, 11 hours, and 50 minutes.
+
+**Outcome:** Timestamp integrity checks completed successfully for all eight stations. S06 and S08 require further investigation before any data correction or removal is performed.
+
 6. Initial Findings
 
 The initial analysis identified the following observations:
