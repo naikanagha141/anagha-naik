@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original assignment dataset
+ridgeline_data_pack/
+ridgeline_data_pack*.zip
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Editor files
+.vscode/
+.cursor/
+
+# Temporary files
+*.tmp
+.DS_Store
+END
