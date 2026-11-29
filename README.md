@@ -31,7 +31,163 @@ The objective is to assess the reliability of weather observations, identify pot
 
 ## Project Status
 
-Currently in the initial project setup and dataset exploration phase.
+3. Dataset Overview
+
+The provided dataset contains observations from eight weather stations.
+
+Each station dataset contains the following parameters:
+
+Column
+
+Description
+
+timestamp_utc
+
+Observation timestamp in UTC
+
+temp_c
+
+Temperature in Celsius
+
+rh_pct
+
+Relative humidity
+
+pressure_hpa
+
+Atmospheric pressure
+
+wind_kmh
+
+Wind speed
+
+wind_dir_deg
+
+Wind direction
+
+rain_mm
+
+Rainfall
+
+ghi_wm2
+
+Global horizontal irradiance
+
+The original dataset is maintained locally and is not uploaded to this repository.
+
+4. Project Structure
+
+anagha-naik/
+│
+├── data_exploration/
+│   ├── load_data.py
+│   └── basic_analysis.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+
+5. Development Progress
+
+Milestone 1 – Project Setup
+
+Created the GitHub repository.
+
+Configured the local development environment.
+
+Added Git ignore rules to prevent unnecessary files and datasets from being uploaded.
+
+Milestone 2 – Python Environment Setup
+
+Created a Python virtual environment.
+
+Installed and verified Pandas, NumPy and Matplotlib.
+
+Added project dependencies to requirements.txt.
+
+Milestone 3 – Weather Station Data Loading
+
+Developed a reusable Python module to load station CSV files.
+
+Implemented dynamic file discovery.
+
+Loaded all eight station datasets successfully.
+
+Inspected dataset dimensions and column names.
+
+Milestone 4 – Basic Data Quality Analysis
+
+Implemented initial exploratory data analysis covering:
+
+Data type inspection.
+
+Missing-value detection.
+
+Duplicate row detection.
+
+Duplicate timestamp detection.
+
+Statistical summaries of numerical parameters.
+
+Station-wise data quality comparison.
+
+6. Initial Findings
+
+The initial analysis identified the following observations:
+
+Station
+
+Observation
+
+S06
+
+36 duplicate timestamp occurrences
+
+S08
+
+144 duplicate rows and 144 duplicate timestamp occurrences
+
+S08
+
+Lower record count compared with other stations
+
+S03
+
+Unusually high maximum temperature of 85°C
+
+S05
+
+Relative humidity reaches 105%
+
+S04
+
+Maximum rainfall reading of 11.2 mm
+
+All eight stations were found to have zero missing cells in the initial analysis.
+
+These observations require further investigation before being classified as confirmed sensor faults or data errors.
+
+7. Upcoming Work
+
+Timestamp integrity and recording interval analysis.
+
+Investigation of duplicate records and missing time intervals.
+
+Sensor anomaly detection.
+
+GPS data analysis.
+
+Maintenance log investigation.
+
+Data visualisation and reporting.
+
+Development of the final data quality analysis solution.
+
+8. Development Approach
+
+The project is being developed incrementally.
+
+Each development milestone is tested against the original dataset, documented, and committed separately to GitHub to maintain a transparent development history.
 
 ## Data Privacy
 
