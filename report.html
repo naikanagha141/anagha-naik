@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Network Health Report - Spring 2025</title>
+
+<style>
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #263238;
+        line-height: 1.4;
+        font-size: 10pt;
+        max-width: 850px;
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #17365D;
+        font-size: 23pt;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        color: #17365D;
+        font-size: 14pt;
+        border-bottom: 2px solid #DCE6F1;
+        padding-bottom: 5px;
+        margin-top: 20px;
+    }
+
+    h3 {
+        font-size: 11pt;
+        margin-bottom: 4px;
+        color: #17365D;
+    }
+
+    .subtitle {
+        color: #607D8B;
+        margin-bottom: 18px;
+    }
+
+    .summary {
+        background: #EDF3F8;
+        border-left: 4px solid #17365D;
+        padding: 12px;
+        margin: 15px 0;
+    }
+
+    .metrics {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .metric {
+        flex: 1;
+        background: #F3F6F9;
+        padding: 10px;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .metric strong {
+        display: block;
+        font-size: 19pt;
+        color: #17365D;
+    }
+
+    .metric span {
+        font-size: 8pt;
+        color: #546E7A;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 9pt;
+    }
+
+    th, td {
+        border: 1px solid #D5DDE5;
+        padding: 7px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background: #17365D;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #F5F7FA;
+    }
+
+    .warning {
+        color: #A65B00;
+        font-weight: bold;
+    }
+
+    .good {
+        color: #28734A;
+        font-weight: bold;
+    }
+
+    .footer {
+        margin-top: 20px;
+        padding-top: 8px;
+        border-top: 1px solid #D5DDE5;
+        color: #607D8B;
+        font-size: 8pt;
+    }
+
+    ul {
+        padding-left: 19px;
+    }
+
+    li {
+        margin-bottom: 4px;
+    }
+
+    @media print {
+        body {
+            margin: 0;
+            padding: 0;
+            max-width: none;
+        }
+
+        h2, h3 {
+            page-break-after: avoid;
+        }
+
+        table, .summary, .metric {
+            page-break-inside: avoid;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Weather Network Health Report</h1>
+<div class="subtitle">
+    Spring 2025 | Eight weather stations | 1 March – 11 April 2025
+</div>
+
+<div class="summary">
+    <strong>Overall assessment</strong><br>
+    The network provides useful weather observations, but the data
+    should not be treated as uniformly reliable. Most stations have
+    usable measurements, subject to channel-specific exclusions,
+    duplicate handling and documented limitations. S05 requires the
+    highest-priority technician visit because of persistent invalid
+    humidity readings.
+</div>
+
+<div class="metrics">
+    <div class="metric">
+        <strong>8</strong>
+        <span>Stations assessed</span>
+    </div>
+    <div class="metric">
+        <strong>642</strong>
+        <span>Quality flags generated</span>
+    </div>
+    <div class="metric">
+        <strong>451</strong>
+        <span>S05 invalid RH readings</span>
+    </div>
+</div>
+
+<h2>1. Key data-quality findings</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Station</th>
+            <th>Finding</th>
+            <th>Recommended treatment</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>S01</td>
+            <td>No major automated quality violations detected.</td>
+            <td class="good">Use, with routine checks.</td>
+        </tr>
+        <tr>
+            <td>S02</td>
+            <td>Pressure increased by 6.5 hPa in ten minutes after the pressure board replacement on 21 March. It was not calibrated.</td>
+            <td>Retain with a pressure warning; verify calibration.</td>
+        </tr>
+        <tr>
+            <td>S03</td>
+            <td>Two temperature readings reached 85°C.</td>
+            <td>Exclude the two extreme readings; retain other channels subject to review.</td>
+        </tr>
+        <tr>
+            <td>S04</td>
+            <td>Three isolated rainfall readings of 11.0–11.2 mm on 2 April.</td>
+            <td>Provisionally exclude those three readings; investigate the gauge.</td>
+        </tr>
+        <tr>
+            <td>S05</td>
+            <td>451 relative-humidity readings exceeded 100%. GPS latitude also differs from the station reference by approximately 20.45 km.</td>
+            <td>Exclude invalid RH readings; retain other weather channels. Verify GPS metadata.</td>
+        </tr>
+        <tr>
+            <td>S06</td>
+            <td>36 conflicting duplicate timestamps and one backwards timestamp transition.</td>
+            <td>Review logger reboot and timestamp sequence before analysis.</td>
+        </tr>
+        <tr>
+            <td>S07</td>
+            <td>Wind speeds became unusually low after different-brand anemometer cups were installed on 26 March.</td>
+            <td>Retain with a warning; verify instrument calibration.</td>
+        </tr>
+        <tr>
+            <td>S08</td>
+            <td>214 missing expected observations, 144 exact duplicate groups and one backwards timestamp transition.</td>
+            <td>Remove extra duplicate copies; preserve the missing-data gap and flag it.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2. Data suitable for spring climate summary</h2>
+
+<p>
+    Data suitability should be assessed by station and measurement
+    channel rather than accepting or rejecting an entire station.
+</p>
+
+<ul>
+    <li><strong>S01:</strong> Suitable as a strong general reference station, subject to routine validation.</li>
+    <li><strong>S02:</strong> Temperature, humidity, wind, rainfall and solar radiation can be considered; pressure requires qualification after the board replacement.</li>
+    <li><strong>S03:</strong> Use other valid measurements; remove the two 85°C temperature readings.</li>
+    <li><strong>S04:</strong> Most channels are usable; remove the three suspicious rainfall readings provisionally.</li>
+    <li><strong>S05:</strong> Exclude invalid humidity readings. Other channels can be considered, and the GPS discrepancy should be resolved separately.</li>
+    <li><strong>S06:</strong> Deduplicate and review timestamp conflicts before calculating summaries.</li>
+    <li><strong>S07:</strong> Use non-wind channels normally subject to checks; treat post-replacement wind data cautiously.</li>
+    <li><strong>S08:</strong> Use available observations after removing duplicate copies; do not fill the 214-observation gap with invented values.</li>
+</ul>
+
+<h2>3. Technician recommendation</h2>
+
+<h3>Priority visit: S05 – Eastside Rec Centre</h3>
+
+<p>
+    Inspect and calibrate the relative-humidity sensor. The 451 readings
+    above 100% over several consecutive days indicate a persistent
+    measurement problem. The maintenance log also records concerns
+    about persistent 100% humidity readings in sunny weather.
+</p>
+
+<p>
+    <strong>Second priority: S02.</strong> Its pressure board was replaced
+    without calibration, followed by a 6.5 hPa pressure shift.
+    S05 takes priority because its humidity problem is sustained and
+    clearly violates physical limits.
+</p>
+
+<h2>4. Limitations and next actions</h2>
+
+<ul>
+    <li>Physical limits are broad screening limits, not manufacturer calibration specifications.</li>
+    <li>Statistical anomalies do not independently prove sensor failure.</li>
+    <li>Localized rainfall at S04 cannot be ruled out without independent weather evidence.</li>
+    <li>Do not apply assumed correction factors to S02 pressure or S07 wind measurements.</li>
+    <li>Verify station GPS metadata at S05 without automatically rejecting its weather observations.</li>
+    <li>Maintain explicit missing-data records and document all exclusions.</li>
+</ul>
+
+<div class="footer">
+    Prepared by Anagha Naik | Weather Station Data Quality Assessment |
+    Spring 2025
+</div>
+
+</body>
+</html>
