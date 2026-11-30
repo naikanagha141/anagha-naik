@@ -151,7 +151,6 @@ Implemented `data_exploration/timestamp_analysis.py` to investigate timestamp qu
 
 **Outcome:** Timestamp integrity checks completed successfully for all eight stations. S06 and S08 require further investigation before any data correction or removal is performed.
 
-
 ### Milestone 06 – Physical Sensor Data Quality Analysis
 
 Implemented `data_exploration/sensor_quality.py` to validate weather measurements against broad physical screening limits.
@@ -178,6 +177,48 @@ The S05 humidity anomaly corresponds with the March 10 volunteer maintenance not
 **Outcome:** Physical range validation completed for all eight stations. Detected anomalies were flagged for further investigation; no original measurements were modified or deleted.
 
 **Note:** The validation limits are broad screening thresholds, not station-specific calibration specifications.
+
+## Milestone 7: Statistical Anomaly Detection
+
+Implemented `data_exploration/anomaly_detection.py` to identify unusual weather sensor readings using two statistical methods.
+
+### Methods
+
+**1. Interquartile Range (IQR) Outlier Detection**
+- Calculates Q1, Q3, and IQR for each selected sensor variable.
+- Flags readings below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR`.
+- Helps identify unusually high or low measurements.
+
+**2. Sudden-Change Detection**
+- Sorts observations by timestamp and keeps the first record for duplicate timestamps.
+- Compares consecutive readings separated by exactly 10 minutes.
+- Calculates absolute changes between consecutive measurements.
+- Uses an IQR-based threshold to identify unusually large changes.
+
+Both methods analyze temperature, relative humidity, atmospheric pressure, wind speed, and solar radiation. Wind direction is excluded because it is circular, and rainfall is excluded because its distribution contains many zeros.
+
+### Key Findings
+
+- **S03 temperature:** IQR analysis identifies unusual temperature values, including readings of -40°C and 85°C. The 85°C readings also violate the physical screening limit.
+- **S05 humidity:** The station contains 451 readings above 100% relative humidity. However, the standard IQR method does not flag them because the abnormal values form a persistent pattern that affects the distribution.
+- **March 14 pressure event:** All eight stations show substantial pressure decreases over the same period. This shared pattern may indicate a regional atmospheric event, but external verification is required.
+- **Wind speed:** IQR analysis flags numerous high wind-speed readings across stations. These are statistical anomalies, not automatically sensor errors.
+- **Solar radiation:** All stations record positive GHI values at 23:50 UTC on March 1. Station coordinates and timezone context are required to determine whether this is expected daylight behavior.
+- **Sudden changes:** The method identifies many abrupt changes across sensor variables. These results require careful interpretation because natural weather variation can also produce large changes.
+
+### Limitations
+
+- IQR does not account for time of day, seasonal patterns, or weather conditions.
+- Persistent sensor faults may not be detected by IQR.
+- Sudden-change thresholds can flag legitimate weather variation.
+- Duplicate timestamps are handled by keeping the first observation for sudden-change analysis; conflicting duplicate readings are investigated separately in the timestamp-integrity module.
+- Statistical anomalies should not be treated as confirmed sensor failures without additional evidence.
+
+### Run
+
+```bash
+python -m data_exploration.anomaly_detection "<data_pack_folder>"
+```
 
 6. Initial Findings
 
