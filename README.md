@@ -1,6 +1,6 @@
 Anagha Naik  
 naikanagha141@gmail.com  
-Video: To be added before final submission  
+Video: https://drive.google.com/file/d/1ypdOPzbOOzIN3bYA2eUp7A-LU2snSq1Z/view?usp=sharing  
 Run: `python checker.py "<data_pack_folder>"`
 
 # Weather Station Data Quality Checker
