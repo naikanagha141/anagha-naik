@@ -219,6 +219,43 @@ Both methods analyze temperature, relative humidity, atmospheric pressure, wind 
 ```bash
 python -m data_exploration.anomaly_detection "<data_pack_folder>"
 ```
+## Milestone 8: Weather Data Visualization
+
+Implemented `data_exploration/visualizations.py` to generate visual representations of weather data from all eight stations.
+
+### Visualizations Generated
+
+1. **Temperature Trends:** Compares temperature variations across all stations and highlights unusual readings.
+2. **Humidity Trends:** Displays relative humidity patterns with a 100% reference threshold, highlighting persistent abnormal readings at S05.
+3. **Atmospheric Pressure Trends:** Compares pressure variations and highlights a shared decrease around March 14.
+4. **Wind Speed Trends:** Shows wind-speed fluctuations and unusually high readings across stations.
+5. **Solar Radiation Trends:** Displays daily solar radiation cycles and compares GHI readings across stations.
+
+### Visualization Improvements
+
+- Used Matplotlib to generate clear time-series graphs.
+- Sorted observations chronologically before plotting.
+- Removed duplicate timestamps for visualization.
+- Added line breaks across missing intervals longer than 10 minutes to avoid misleading connections.
+- Saved generated graphs as PNG files in the local `outputs/` directory.
+
+### Key Findings
+
+- S03 contains unusual temperature readings, including 85°C and -40°C.
+- S05 records persistent relative humidity values above 100%.
+- All stations show a pressure decrease around March 14.
+- Wind speeds show frequent fluctuations and occasional high peaks.
+- Solar radiation follows repeated daily cycles across stations.
+
+### Run
+
+```bash
+python -m data_exploration.visualizations "<data_folder>"
+```
+
+### Output
+
+The script generates five PNG visualizations in the `outputs/` directory. These generated files are excluded from Git using `.gitignore`.
 
 6. Initial Findings
 

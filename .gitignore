@@ -242,3 +242,6 @@ venv/
 *.tmp
 .DS_Store
 END
+
+# Generated visualization outputs
+outputs/
