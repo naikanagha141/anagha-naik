@@ -11,13 +11,19 @@ import matplotlib.pyplot as plt
 # --------------------------------------------------
 
 def load_all_stations(data_folder):
-    """Load all station CSV files into a dictionary."""
+    """Load all station weather CSV files into a dictionary."""
 
     station_data = {}
 
     data_path = Path(data_folder)
 
-    for file_path in sorted(data_path.glob("S*.csv")):
+    # Support both a data pack folder and its data subfolder.
+    if (data_path / "data").is_dir():
+        data_path = data_path / "data"
+
+    # Load only files such as S01.csv, S02.csv, etc.
+    for file_path in sorted(data_path.glob("S[0-9][0-9].csv")):
+
         station_name = file_path.stem
 
         df = pd.read_csv(file_path)
@@ -262,7 +268,44 @@ def plot_solar_radiation(station_data, output_folder):
 
 
 # --------------------------------------------------
-# 8. MAIN FUNCTION
+# 8. RAINFALL VISUALIZATION
+# --------------------------------------------------
+
+def plot_rainfall_trends(station_data, output_folder):
+    """Plot rainfall trends for all weather stations."""
+
+    plt.figure(figsize=(15, 7))
+
+    for station, df in station_data.items():
+
+        plot_df = prepare_station_for_plot(df, "rain_mm")
+
+        plt.plot(
+            plot_df["timestamp_utc"],
+            plot_df["rain_mm"],
+            label=station,
+            linewidth=1
+        )
+
+    plt.title("Rainfall Trends Across Weather Stations")
+    plt.xlabel("Timestamp (UTC)")
+    plt.ylabel("Rainfall (mm)")
+    plt.legend(title="Station")
+    plt.grid(True, alpha=0.3)
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+
+    output_path = output_folder / "rainfall_trends.png"
+
+    plt.savefig(output_path, dpi=300)
+    plt.show()
+    plt.close()
+
+    print(f"Rainfall graph saved: {output_path}")
+
+
+# --------------------------------------------------
+# 9. MAIN FUNCTION
 # --------------------------------------------------
 
 def main():
@@ -289,7 +332,7 @@ def main():
 
     print(f"Loaded {len(station_data)} weather stations.")
 
-    # Generate all five visualizations.
+    # Generate all six visualizations.
     plot_temperature_trends(station_data, output_folder)
 
     plot_humidity_trends(station_data, output_folder)
@@ -299,6 +342,8 @@ def main():
     plot_wind_trends(station_data, output_folder)
 
     plot_solar_radiation(station_data, output_folder)
+
+    plot_rainfall_trends(station_data, output_folder)
 
 
 if __name__ == "__main__":
