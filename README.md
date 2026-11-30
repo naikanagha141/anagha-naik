@@ -151,6 +151,34 @@ Implemented `data_exploration/timestamp_analysis.py` to investigate timestamp qu
 
 **Outcome:** Timestamp integrity checks completed successfully for all eight stations. S06 and S08 require further investigation before any data correction or removal is performed.
 
+
+### Milestone 06 – Physical Sensor Data Quality Analysis
+
+Implemented `data_exploration/sensor_quality.py` to validate weather measurements against broad physical screening limits.
+
+**Variables checked:**
+- Temperature
+- Relative humidity
+- Atmospheric pressure
+- Wind speed
+- Wind direction
+- Rainfall
+- Global horizontal irradiance (GHI)
+
+**Key findings:**
+
+- **S03 – Temperature:** 2 readings of 85°C detected, on March 12 and April 8.
+- **S05 – Relative humidity:** 451 readings exceeded 100%, with values reaching 105%. These occurred between March 7 and March 11, 2025.
+- **Other stations and variables:** No violations detected under the initial screening rules.
+
+**Maintenance correlation:**
+
+The S05 humidity anomaly corresponds with the March 10 volunteer maintenance note reporting unusually persistent 100% humidity readings.
+
+**Outcome:** Physical range validation completed for all eight stations. Detected anomalies were flagged for further investigation; no original measurements were modified or deleted.
+
+**Note:** The validation limits are broad screening thresholds, not station-specific calibration specifications.
+
 6. Initial Findings
 
 The initial analysis identified the following observations:
