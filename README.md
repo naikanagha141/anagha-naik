@@ -1,18 +1,17 @@
-# anagha-naik
-Anagha Naik
-naikanagha141@gmail.com
-Video: To be added before final submission
-Run: python checker.py "<data_pack_folder>"
+Anagha Naik  
+naikanagha141@gmail.com  
+Video: To be added before final submission  
+Run: `python checker.py "<data_pack_folder>"`
 
-# Aeron Systems – AI Research Engineer Intern Assignment
+# Weather Station Data Quality Checker
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on analysing weather data collected from eight school and community weather stations over a six-week period.
+A Python-based data quality assessment tool developed as part of the Aeron Systems AI Research Engineer Intern assignment.
 
-The objective is to assess the reliability of weather observations, identify potential data quality issues, and provide evidence-based recommendations for network health and maintenance prioritisation.
+The project analyses six weeks of weather observations collected from eight school and community weather stations. Its objective is to assess data reliability, identify potential sensor and data-quality issues, investigate GPS records and maintenance logs, and provide evidence-based recommendations for network health and maintenance prioritisation.
 
-## Assignment Objectives
+## 2. Assignment Objectives
 
 1. Explore and understand the weather station dataset.
 2. Identify missing, duplicate, inconsistent and anomalous observations.
@@ -21,137 +20,106 @@ The objective is to assess the reliability of weather observations, identify pot
 5. Generate a network health report.
 6. Document engineering decisions, assumptions and limitations.
 
-## Technology Stack
+## 3. Technology Stack
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Git and GitHub
+- **Programming:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualization:** Matplotlib
+- **Version Control:** Git and GitHub
 
-## Project Status
+## 4. Dataset Overview
 
-3. Dataset Overview
-
-The provided dataset contains observations from eight weather stations.
+The provided dataset contains observations from eight weather stations recorded at 10-minute intervals over six weeks.
 
 Each station dataset contains the following parameters:
 
-Column
+| Column | Description |
+|---|---|
+| `timestamp_utc` | Observation timestamp in UTC |
+| `temp_c` | Temperature in Celsius |
+| `rh_pct` | Relative humidity |
+| `pressure_hpa` | Atmospheric pressure |
+| `wind_kmh` | Wind speed |
+| `wind_dir_deg` | Wind direction |
+| `rain_mm` | Rainfall |
+| `ghi_wm2` | Global horizontal irradiance |
 
-Description
+The original dataset, including weather CSV files, GPS records and maintenance information, is maintained locally and is intentionally excluded from this public repository.
 
-timestamp_utc
+## 5. Project Structure
 
-Observation timestamp in UTC
-
-temp_c
-
-Temperature in Celsius
-
-rh_pct
-
-Relative humidity
-
-pressure_hpa
-
-Atmospheric pressure
-
-wind_kmh
-
-Wind speed
-
-wind_dir_deg
-
-Wind direction
-
-rain_mm
-
-Rainfall
-
-ghi_wm2
-
-Global horizontal irradiance
-
-The original dataset is maintained locally and is not uploaded to this repository.
-
-4. Project Structure
-
+```text
 anagha-naik/
+│
+├── checker.py
+├── flags.csv
+├── report.html
+├── DECISIONS.md
+├── HOW_TO_RUN.md
+├── README.md
+├── requirements.txt
+├── .gitignore
 │
 ├── data_exploration/
 │   ├── load_data.py
-│   └── basic_analysis.py
+│   ├── basic_analysis.py
+│   ├── timestamp_analysis.py
+│   ├── sensor_quality.py
+│   ├── anomaly_detection.py
+│   └── visualizations.py
 │
-├── .gitignore
-├── README.md
-└── requirements.txt
+└── ai_logs/
+```
 
-5. Development Progress
+Generated visualizations are stored locally in the ignored `outputs/` directory.
 
-Milestone 1 – Project Setup
+## 6. Development and Analysis Milestones
 
-Created the GitHub repository.
+### Milestone 1 – Project and Environment Setup
 
-Configured the local development environment.
+- Created the GitHub repository and configured the local development environment.
+- Created a Python virtual environment.
+- Installed and verified Pandas, NumPy and Matplotlib.
+- Added project dependencies to `requirements.txt`.
+- Configured `.gitignore` to prevent datasets, virtual environments and generated outputs from being uploaded.
 
-Added Git ignore rules to prevent unnecessary files and datasets from being uploaded.
+### Milestone 2 – Weather Station Data Loading
 
-Milestone 2 – Python Environment Setup
+Implemented `data_exploration/load_data.py`.
 
-Created a Python virtual environment.
+- Added dynamic discovery of station CSV files.
+- Loaded all eight station datasets successfully.
+- Inspected dataset dimensions and column names.
 
-Installed and verified Pandas, NumPy and Matplotlib.
+### Milestone 3 – Basic Data Quality Analysis
 
-Added project dependencies to requirements.txt.
+Implemented `data_exploration/basic_analysis.py`.
 
-Milestone 3 – Weather Station Data Loading
+Analysis included:
 
-Developed a reusable Python module to load station CSV files.
+- Data type inspection.
+- Missing-value detection.
+- Duplicate row and timestamp detection.
+- Statistical summaries of numerical parameters.
+- Station-wise data quality comparison.
 
-Implemented dynamic file discovery.
+### Milestone 4 – Timestamp Integrity Analysis
 
-Loaded all eight station datasets successfully.
-
-Inspected dataset dimensions and column names.
-
-Milestone 4 – Basic Data Quality Analysis
-
-Implemented initial exploratory data analysis covering:
-
-Data type inspection.
-
-Missing-value detection.
-
-Duplicate row detection.
-
-Duplicate timestamp detection.
-
-Statistical summaries of numerical parameters.
-
-Station-wise data quality comparison.
-
-### Milestone 05 – Timestamp Integrity Analysis
-
-Implemented `data_exploration/timestamp_analysis.py` to investigate timestamp quality across all eight weather stations.
+Implemented `data_exploration/timestamp_analysis.py`.
 
 **Checks performed:**
-- Invalid timestamp detection
-- Duplicate timestamp and duplicate row detection
-- Chronological ordering and backward transition detection
-- Recording interval consistency (expected interval: 10 minutes)
-- Missing expected observations
-- Largest recording gaps
+- Invalid timestamp detection.
+- Duplicate timestamp and duplicate row detection.
+- Chronological ordering and backwards transition detection.
+- Recording interval consistency (expected interval: 10 minutes).
+- Missing expected observations and largest recording gaps.
 
 **Key findings:**
+- S06 contained 36 repeated timestamp occurrences, including conflicting observations, and one backwards timestamp transition.
+- S08 contained 144 exact duplicate groups, 214 missing expected observations and one backwards timestamp transition.
+- The largest identified S08 recording gap was 1 day, 11 hours and 50 minutes.
 
-- **S01–S05 and S07:** No timestamp integrity issues detected.
-- **S06:** 36 repeated timestamp occurrences, one backward transition, and 36 missing expected timestamps. Some repeated timestamps contain different weather measurements.
-- **S08:** 144 duplicate rows, 144 repeated timestamp occurrences, 214 missing expected timestamps, one irregular interval, and one backward transition. The largest recording gap was 1 day, 11 hours, and 50 minutes.
-
-**Outcome:** Timestamp integrity checks completed successfully for all eight stations. S06 and S08 require further investigation before any data correction or removal is performed.
-
-### Milestone 06 – Physical Sensor Data Quality Analysis
+### Milestone 5 – Physical Sensor Data Quality Analysis
 
 Implemented `data_exploration/sensor_quality.py` to validate weather measurements against broad physical screening limits.
 
@@ -159,162 +127,140 @@ Implemented `data_exploration/sensor_quality.py` to validate weather measurement
 - Temperature
 - Relative humidity
 - Atmospheric pressure
-- Wind speed
-- Wind direction
+- Wind speed and direction
 - Rainfall
 - Global horizontal irradiance (GHI)
 
 **Key findings:**
+- **S03:** Two temperature readings reached 85°C, on March 12 and April 8.
+- **S05:** 451 relative-humidity readings exceeded 100%, reaching 105%, between March 7 and March 11.
+- The S05 humidity issue corresponds with the March 10 maintenance note reporting persistent 100% humidity readings.
 
-- **S03 – Temperature:** 2 readings of 85°C detected, on March 12 and April 8.
-- **S05 – Relative humidity:** 451 readings exceeded 100%, with values reaching 105%. These occurred between March 7 and March 11, 2025.
-- **Other stations and variables:** No violations detected under the initial screening rules.
+**Note:** These are broad screening limits, not station-specific calibration specifications. Original measurements were not modified or deleted during exploratory analysis.
 
-**Maintenance correlation:**
+### Milestone 6 – Statistical Anomaly Detection
 
-The S05 humidity anomaly corresponds with the March 10 volunteer maintenance note reporting unusually persistent 100% humidity readings.
+Implemented `data_exploration/anomaly_detection.py` using two methods.
 
-**Outcome:** Physical range validation completed for all eight stations. Detected anomalies were flagged for further investigation; no original measurements were modified or deleted.
-
-**Note:** The validation limits are broad screening thresholds, not station-specific calibration specifications.
-
-## Milestone 7: Statistical Anomaly Detection
-
-Implemented `data_exploration/anomaly_detection.py` to identify unusual weather sensor readings using two statistical methods.
-
-### Methods
-
-**1. Interquartile Range (IQR) Outlier Detection**
-- Calculates Q1, Q3, and IQR for each selected sensor variable.
-- Flags readings below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR`.
-- Helps identify unusually high or low measurements.
+**1. Interquartile Range (IQR) Detection**
+- Calculates Q1, Q3 and IQR.
+- Identifies values below `Q1 - 1.5 × IQR` or above `Q3 + 1.5 × IQR`.
 
 **2. Sudden-Change Detection**
-- Sorts observations by timestamp and keeps the first record for duplicate timestamps.
-- Compares consecutive readings separated by exactly 10 minutes.
-- Calculates absolute changes between consecutive measurements.
+- Sorts observations chronologically.
+- Keeps the first record for duplicate timestamps during this analysis.
+- Compares consecutive observations separated by exactly 10 minutes.
 - Uses an IQR-based threshold to identify unusually large changes.
 
-Both methods analyze temperature, relative humidity, atmospheric pressure, wind speed, and solar radiation. Wind direction is excluded because it is circular, and rainfall is excluded because its distribution contains many zeros.
+Both methods analyse temperature, relative humidity, atmospheric pressure, wind speed and solar radiation. Wind direction is excluded because it is circular, while rainfall is excluded because its distribution contains many zeros.
 
-### Key Findings
+**Key findings:**
+- S03 contains unusual temperature values, including -40°C and 85°C.
+- S05's persistent humidity readings above 100% were not detected by standard IQR analysis, demonstrating a limitation of statistical outlier detection.
+- All eight stations show a substantial pressure decrease around March 14, potentially indicating a regional atmospheric event.
+- Numerous sudden changes and wind-speed outliers require contextual interpretation rather than automatic classification as sensor faults.
 
-- **S03 temperature:** IQR analysis identifies unusual temperature values, including readings of -40°C and 85°C. The 85°C readings also violate the physical screening limit.
-- **S05 humidity:** The station contains 451 readings above 100% relative humidity. However, the standard IQR method does not flag them because the abnormal values form a persistent pattern that affects the distribution.
-- **March 14 pressure event:** All eight stations show substantial pressure decreases over the same period. This shared pattern may indicate a regional atmospheric event, but external verification is required.
-- **Wind speed:** IQR analysis flags numerous high wind-speed readings across stations. These are statistical anomalies, not automatically sensor errors.
-- **Solar radiation:** All stations record positive GHI values at 23:50 UTC on March 1. Station coordinates and timezone context are required to determine whether this is expected daylight behavior.
-- **Sudden changes:** The method identifies many abrupt changes across sensor variables. These results require careful interpretation because natural weather variation can also produce large changes.
+**Limitations:**
+- IQR does not account for time of day, seasonal patterns or weather conditions.
+- Persistent sensor faults may not be detected by statistical methods.
+- Sudden-change thresholds can identify legitimate weather variation.
+- Statistical anomalies require additional evidence before being treated as confirmed sensor failures.
 
-### Limitations
+### Milestone 7 – Weather Data Visualization
 
-- IQR does not account for time of day, seasonal patterns, or weather conditions.
-- Persistent sensor faults may not be detected by IQR.
-- Sudden-change thresholds can flag legitimate weather variation.
-- Duplicate timestamps are handled by keeping the first observation for sudden-change analysis; conflicting duplicate readings are investigated separately in the timestamp-integrity module.
-- Statistical anomalies should not be treated as confirmed sensor failures without additional evidence.
+Implemented `data_exploration/visualizations.py` using Matplotlib.
 
-### Run
+**Five visualizations generated:**
+1. Temperature trends across all stations.
+2. Relative-humidity trends with a 100% reference threshold.
+3. Atmospheric pressure trends.
+4. Wind-speed variations.
+5. Solar-radiation trends and daily cycles.
 
-```bash
-python -m data_exploration.anomaly_detection "<data_pack_folder>"
-```
-## Milestone 8: Weather Data Visualization
+**Improvements implemented:**
+- Chronological sorting before plotting.
+- Duplicate timestamp removal for visualization.
+- Line breaks across missing intervals longer than 10 minutes to avoid misleading connections.
+- PNG output generation in the local `outputs/` directory.
 
-Implemented `data_exploration/visualizations.py` to generate visual representations of weather data from all eight stations.
+### Milestone 8 – GPS and Maintenance Investigation
 
-### Visualizations Generated
+Analysed GPS NMEA records, station reference coordinates and maintenance logs.
 
-1. **Temperature Trends:** Compares temperature variations across all stations and highlights unusual readings.
-2. **Humidity Trends:** Displays relative humidity patterns with a 100% reference threshold, highlighting persistent abnormal readings at S05.
-3. **Atmospheric Pressure Trends:** Compares pressure variations and highlights a shared decrease around March 14.
-4. **Wind Speed Trends:** Shows wind-speed fluctuations and unusually high readings across stations.
-5. **Solar Radiation Trends:** Displays daily solar radiation cycles and compares GHI readings across stations.
+**Key findings:**
+- **S05:** GPS latitude differs from the station reference by approximately 20.45 km, while its longitude and altitude are consistent. This requires metadata or GPS configuration verification.
+- **S02:** A 6.5 hPa pressure shift occurred after the pressure board replacement on March 21, which was not followed by calibration.
+- **S04:** Three isolated rainfall readings of 11.0–11.2 mm occurred on April 2. These are provisionally treated as gauge artefacts, although a localized shower cannot be ruled out.
+- **S07:** Wind measurements became unusually low after different-brand anemometer cups were installed on March 26.
+- Other maintenance events were compared with station readings and cross-station patterns to avoid treating normal weather variation as a sensor fault.
 
-### Visualization Improvements
+### Milestone 9 – Automated Data Quality Checker
 
-- Used Matplotlib to generate clear time-series graphs.
-- Sorted observations chronologically before plotting.
-- Removed duplicate timestamps for visualization.
-- Added line breaks across missing intervals longer than 10 minutes to avoid misleading connections.
-- Saved generated graphs as PNG files in the local `outputs/` directory.
+Implemented `checker.py` as the main reusable command-line data quality checker.
 
-### Key Findings
+**Implemented checks:**
+1. Invalid and missing timestamps.
+2. Conflicting duplicate timestamps.
+3. Completely duplicated weather observations.
+4. Missing expected observations and recording gaps.
+5. Physical sensor limit violations.
+6. Backwards timestamp sequences.
+7. Evidence-based investigation checks for identified station issues.
 
-- S03 contains unusual temperature readings, including 85°C and -40°C.
-- S05 records persistent relative humidity values above 100%.
-- All stations show a pressure decrease around March 14.
-- Wind speeds show frequent fluctuations and occasional high peaks.
-- Solar radiation follows repeated daily cycles across stations.
+The checker accepts a data pack folder as a command-line argument and generates `flags.csv` in the current working directory.
 
-### Run
+**Final findings for the supplied dataset:**
 
-```bash
-python -m data_exploration.visualizations "<data_folder>"
-```
+| Station | Issue | Flags |
+|---|---|---:|
+| S02 | Pressure shift after board replacement | 1 |
+| S03 | Readings outside physical limits | 2 |
+| S04 | Suspicious isolated rainfall readings | 3 |
+| S05 | GPS latitude mismatch | 1 |
+| S05 | Relative humidity above 100% | 451 |
+| S06 | Conflicting duplicate timestamps | 36 |
+| S06 | Backwards timestamp transition | 1 |
+| S07 | Wind level change after anemometer replacement | 1 |
+| S08 | Completely duplicated observations | 144 |
+| S08 | Missing observation intervals | 1 |
+| S08 | Backwards timestamp transition | 1 |
+| **Total** | **Generated quality flags** | **642** |
 
-### Output
+**Important:** The general validation checks are reusable for other data packs of the same format. The additional investigation rules reflect evidence from the supplied assignment dataset.
 
-The script generates five PNG visualizations in the `outputs/` directory. These generated files are excluded from Git using `.gitignore`.
+## 7. Final Deliverables
 
-6. Initial Findings
+| File | Purpose |
+|---|---|
+| `checker.py` | Main automated data quality checker |
+| `flags.csv` | Detected issues, recommended actions and investigation notes |
+| `report.html` | Printable spring 2025 network health report |
+| `DECISIONS.md` | Engineering decisions, uncertainties, AI analysis reflection and scaling approach |
+| `HOW_TO_RUN.md` | Environment setup, dependencies and execution instructions |
+| `ai_logs/` | AI conversation logs documenting the development process |
 
-The initial analysis identified the following observations:
+## 8. Network Health Recommendations
 
-Station
+- Prioritise a technician visit to S05 to inspect and calibrate its humidity sensor.
+- Verify S02 pressure sensor calibration following the board replacement.
+- Investigate the S04 rainfall gauge readings.
+- Verify S05 GPS reference metadata.
+- Review S06 timestamp conflicts and logger behaviour.
+- Verify S07 anemometer performance after the cup replacement.
+- Preserve S08's missing-data interval and remove extra duplicate copies rather than inventing replacement observations.
 
-Observation
+Data suitability should be assessed by station and measurement channel rather than rejecting an entire station.
 
-S06
+## 9. Limitations and Development Approach
 
-36 duplicate timestamp occurrences
+- Physical limits are broad screening thresholds, not manufacturer calibration specifications.
+- Statistical anomalies do not independently prove sensor failure.
+- Uncertain measurements are retained with warnings where appropriate instead of applying unsupported corrections.
+- Missing weather observations are not reconstructed automatically.
+- GPS inconsistencies require verification against reliable station metadata.
 
-S08
+The project was developed incrementally. Each major milestone was tested against the supplied dataset, documented and committed separately to GitHub to maintain a transparent development history.
 
-144 duplicate rows and 144 duplicate timestamp occurrences
+## 10. Data Privacy
 
-S08
-
-Lower record count compared with other stations
-
-S03
-
-Unusually high maximum temperature of 85°C
-
-S05
-
-Relative humidity reaches 105%
-
-S04
-
-Maximum rainfall reading of 11.2 mm
-
-All eight stations were found to have zero missing cells in the initial analysis.
-
-These observations require further investigation before being classified as confirmed sensor faults or data errors.
-
-7. Upcoming Work
-
-Timestamp integrity and recording interval analysis.
-
-Investigation of duplicate records and missing time intervals.
-
-Sensor anomaly detection.
-
-GPS data analysis.
-
-Maintenance log investigation.
-
-Data visualisation and reporting.
-
-Development of the final data quality analysis solution.
-
-8. Development Approach
-
-The project is being developed incrementally.
-
-Each development milestone is tested against the original dataset, documented, and committed separately to GitHub to maintain a transparent development history.
-
-## Data Privacy
-
-The original assignment dataset is maintained locally and will not be committed to this public repository.
+The original assignment dataset is maintained locally and is not committed to this public repository.
